@@ -1,0 +1,12 @@
+book_filename: "HiQBioDiv-SDMs"
+delete_merged_file: true
+output_dir: "../docs"
+new_session: false
+rmd_files:
+  - "index.Rmd"
+  - "01-TerminologyAcronyms.Rmd"
+  - "02-Workflow.Rmd"
+  - "03-SpeciesAccounts.Rmd"
+  - "species/BOMBOM.Rmd"
+  - "species/CORAUS.Rmd"
+  - "04-References.Rmd"
