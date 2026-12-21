@@ -25,6 +25,7 @@ render_expert_scores(species_result)
 
 
 
+
 The model was considered ecologically plausible overall. Although the main 
 predictors showed relatively large uncertainty, no clearly uninterpretable 
 response relationships were identified. The habitat suitability map agreed very 
@@ -46,6 +47,7 @@ Expert: Andris Čeirāns
 
 
 
+
 <!-- END USER:expert_evaluation -->
 
 ```{r, echo=FALSE, results='asis', warning=FALSE, message=FALSE}
@@ -58,6 +60,7 @@ render_prioritization_summary(species_result)
 ### Model development history {-}
 
 <!-- BEGIN USER:version_evolution -->
+
 
 
 
@@ -280,6 +283,7 @@ observation filtering.
 - variable permutation importance ensured at at least 1% if not affecting TSS
 
 - ensuring bottom limitation of the bias layer at 10% of the layers global average
+
 
 
 

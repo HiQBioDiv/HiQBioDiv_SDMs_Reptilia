@@ -22,9 +22,11 @@ render_expert_scores(species_result)
 
 
 
+
 The expert assessment indicated good ecological interpretability, although the highest ranked predictors, related to evapotranspiration, were considered more challenging to interpret ecologically. Spatial agreement was rated as moderate, with known occurrences and surveyed sites generally well represented. However, habitat suitability appeared to be overestimated in areas with closed canopy forest and active peat extraction sites, where occasional species occurrences may be possible but high habitat suitability is considered unlikely. Practical applicability was rated as moderate, as these spatial artefacts may complicate the interpretation and reduce the reliability of single-species conservation prioritisation results.
 
 Expert: Andris Čeirāns
+
 
 
 
@@ -41,6 +43,7 @@ render_prioritization_summary(species_result)
 ### Model development history {-}
 
 <!-- BEGIN USER:version_evolution -->
+
 
 
 
@@ -222,6 +225,7 @@ if (knitr::is_html_output()) {
 **v2a to v2a5**
 
 - Variable importance in permutation-based model simplification changed to 5%
+
 
 
 

@@ -20,9 +20,11 @@ render_expert_scores(species_result)
 <!-- BEGIN USER:expert_evaluation -->
 
 
+
 The expert assessment indicated good ecological interpretability, with a greater proportion of linear predictor response relationships than in previous model versions and no apparent ecological inconsistencies. However, the response to elevation above sea level continued to exhibit high variability (SD). Spatial agreement was rated as good, with the map considered the best among the evaluated alternatives, although some questionable predictions remained, including the classification of reedbeds at Lake Babīte as marginally suitable habitat. Practical applicability was rated as high, indicating that the habitat suitability map is suitable for species conservation planning alongside other sources of information.
 
 Expert: Andris Čeirāns
+
 
 
 
@@ -38,6 +40,7 @@ render_prioritization_summary(species_result)
 ### Model development history {-}
 
 <!-- BEGIN USER:version_evolution -->
+
 
 
 
@@ -214,6 +217,7 @@ if (knitr::is_html_output()) {
   
 - LULC change since the year of observation until the year 2024 are not used in 
 observation filtering.
+
 
 
 

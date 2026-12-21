@@ -29,9 +29,11 @@ render_expert_scores(species_result)
 
 
 
+
 The expert assessment indicated good ecological interpretability, with the model considered the most ecologically plausible among the evaluated versions. The influence of climatic conditions was evident but less pronounced than expected from field observations. The positive relationship with shrub presence at the 1 ha scale was considered questionable, although it may be habitat dependent and plausible in grasslands. Spatial agreement was rated as good, with the map considered the best among the evaluated alternatives, despite the apparent overestimation of habitat suitability in drained parts of mires. Practical applicability was rated as high (4/5), although an intermediate score of 4.5 might more accurately reflect the model’s usefulness. In particular, the response functions were considered more informative for characterising species ecology than the spatial predictions, while the habitat suitability map was also deemed useful for planning further research.
 
 Expert: Andris Čeirāns
+
 
 
 
@@ -55,6 +57,7 @@ render_prioritization_summary(species_result)
 ### Model development history {-}
 
 <!-- BEGIN USER:version_evolution -->
+
 
 
 
@@ -233,6 +236,7 @@ if (knitr::is_html_output()) {
   
 - LULC change since the year of observation until the year 2024 are not used in 
 observation filtering.
+
 
 
 

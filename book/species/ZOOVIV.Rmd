@@ -27,9 +27,11 @@ render_expert_scores(species_result)
 
 
 
-The expert assessment indicated good ecological interpretability, with generally plausible predictor response relationships, although the influence of climatic factors was less pronounced than in subsequent model versions. Spatial agreement was rated as excellent, with known and field verified sites well classified and no clearly implausible predictions identified. Practical applicability was rated as high, indicating that the habitat suitability map is suitable for species conservation planning alongside other sources of information.
+
+The expert assessment indicated good ecological interpretability, with generally plausible predictor response relationships, although the influence of climatic factors was less pronounced than in subsequent model versions. Spatial agreement was rated as moderate. The model performed best among the evaluated alternatives in representing habitat suitability. However, it overestimated role of small river waters and lake shore areas covered with reeds, where  high habitat suitability is considered unlikely. Practical applicability was rated as moderate, as these spatial artefacts may complicate the interpretation and reduce the reliability of single-species conservation prioritisation results.
 
 Expert: Andris Čeirāns
+
 
 
 
@@ -52,6 +54,7 @@ render_prioritization_summary(species_result)
 ### Model development history {-}
 
 <!-- BEGIN USER:version_evolution -->
+
 
 
 
@@ -255,6 +258,7 @@ observation filtering.
 - EGVs excluded:
 
   - egv_043: (Climate_CHELSAv2.1-hurs-mean_cell.tif) Mean of monthly mean near-surface relative humidity (%) (CHELSA v2.1) within the analysis cell (1 ha)
+
 
 
 
