@@ -1,3 +1,7 @@
 code,group,scientific_name,account_name,result_dir,sort_order
-BOMBOM,Amphibia,Bombina bombina,Bombina bombina (BOMBOM),results/BOMBOMv2b,1
-CORAUS,Reptilia,Coronella austriaca,Coronella austriaca (CORAUS),results/CORAUSv2b1_2014_cv,2
+LACAGI,Reptilia,Lacerta agilis,Lacerta agilis (LACAGI),results/LACAGIv2b,1
+ZOOVIV,Reptilia,Zootoca vivipara,Zootoca vivipara (ZOOVIV),results/ZOOVIVv3b1,2
+CORAUS,Reptilia,Coronella austriaca,Coronella austriaca (CORAUS),results/CORAUSv2b1_2014_cv,3
+NATNAT,Reptilia,Natrix natrix,Natrix natrix (NATNAT),results/NATNATv2b,4
+VIPBER,Reptilia,Vipera berus,Vipera berus (VIPBER),results/VIPBERv2a5,5
+ANGSPP,Reptilia,Anguis sp.,Anguis sp. (ANGSPP),results/ANGSPPv2b,6

@@ -1,0 +1,253 @@
+# *Lacerta agilis* (LACAGI) {- #lacagi}
+
+```{r, include=FALSE, warning=FALSE, message=FALSE}
+species_code <- "LACAGI"
+source("../R/species_helpers.R")
+
+species_result <- get_species_result(
+  species_code,
+  "../data/rezultatu_tabula.xlsx"
+)
+```
+
+
+
+```{r, echo=FALSE, results='asis', warning=FALSE, message=FALSE}
+render_model_description(species_result)
+render_expert_scores(species_result)
+```
+
+<!-- BEGIN USER:expert_evaluation -->
+
+
+
+
+
+
+
+
+
+
+
+The expert assessment indicated good ecological interpretability, with the model considered the most ecologically plausible among the evaluated versions. The influence of climatic conditions was evident but less pronounced than expected from field observations. The positive relationship with shrub presence at the 1 ha scale was considered questionable, although it may be habitat dependent and plausible in grasslands. Spatial agreement was rated as good, with the map considered the best among the evaluated alternatives, despite the apparent overestimation of habitat suitability in drained parts of mires. Practical applicability was rated as high (4/5), although an intermediate score of 4.5 might more accurately reflect the model’s usefulness. In particular, the response functions were considered more informative for characterising species ecology than the spatial predictions, while the habitat suitability map was also deemed useful for planning further research.
+
+Expert: Andris Čeirāns
+
+
+
+
+
+
+
+
+
+
+
+<!-- END USER:expert_evaluation -->
+
+```{r, echo=FALSE, results='asis', warning=FALSE, message=FALSE}
+render_statistical_summary(species_result)
+render_prioritization_summary(species_result)
+```
+
+
+
+### Model development history {-}
+
+<!-- BEGIN USER:version_evolution -->
+
+
+
+
+
+
+
+
+
+
+
+
+The following diagram describes version evolution during modelling. 
+Background colour codes:
+
+- **white**: branch in version evolution from the initial EGV selection up 
+until the best version;
+
+- **green**: the final version;
+
+- **grey**: other versions.
+
+All the modifications leading to the final model version are described below the 
+diagram.
+
+
+```{r, echo=FALSE, message=FALSE, warning=FALSE, out.width='100%'}
+suppressPackageStartupMessages(library(tidyverse))
+suppressPackageStartupMessages(library(DiagrammeR))
+suppressPackageStartupMessages(library(DiagrammeRsvg))
+suppressPackageStartupMessages(library(rsvg))
+
+bombom_shema="digraph flowchart {
+  rankdir = LR
+
+
+  # node type pamatainavas
+  node [fontname = Helvetica, shape = none,style=none,fontface=bold,fontsize=6,fontcolor=white];{
+    node [label='Pamatainavas']; level0;
+    node [label='Level 1']; level1;
+    node [label='Level 2']; level2;
+    node [label='Level 3']; level3;
+    node [label='Level 4']; level4;
+  }
+
+
+  # node type 0: grupas
+  node [fontname = Helvetica, shape = rectangle,style=\"rounded\",fontface=bold,fontsize=30,fontcolor=black];{
+    node [label='LACAGI']; sp2;
+  }
+
+  # node type: versijas
+  node [fontname = Helvetica, shape = rectangle,style=\"rounded\",fontface=bold,fontsize=30,fontcolor=black];{
+  node [label='v0']; v0b;
+  node [label='v1']; v1b;
+  }
+  
+  # node type: versijas-i
+  node [fontname = Helvetica, shape = rectangle,style=\"rounded,filled\",fontface=bold,fontsize=30,fontcolor=black, fillcolor='#CECECE'];{
+    node [label='v2a']; v2a;
+    node [label='v2a5']; v2a5;
+    node [label='v2b5']; v2b5;
+  }
+  
+    # node type: previous-best
+  node [fontname = Helvetica, shape = rectangle,style=\"rounded,filled\",fontface=bold,fontsize=30,fontcolor=white, fillcolor='#407F40'];{
+  node [label='v2b']; v2b;
+  }
+  
+  
+    # specify which nodes are of the same 'rank' so that they'll be drawn at the same level
+      {rank = same; level0 sp2}
+      {rank = same; level1 v0b}
+{rank = same; level2 v1b}
+{rank = same; level3 v2a v2b}
+      {rank = same; level4 v2a5 v2b5}
+
+    edge[tailclip = true, headclip = true,color=white,arrowhead=none];
+      level0 -> level1
+      level1 -> level2
+      level2 -> level3
+      level3 -> level4
+      
+    edge[tailclip = true, headclip = true,color=black,arrowhead=none];
+      sp2 -> v0b
+      v0b -> v1b
+      v1b -> v2b
+      v1b -> v2a
+      v2b -> v2b5
+      v2a -> v2a5
+
+}"
+
+species_code="LACAGI"
+graph <- DiagrammeR::grViz(bombom_shema)
+
+# Persistent output directory relative to book/
+out_dir <- file.path("figures", "version_evolution")
+
+if (!dir.exists(out_dir)) {
+  dir.create(
+    out_dir,
+    recursive = TRUE,
+    showWarnings = FALSE
+  )
+}
+
+svg_file <- file.path(
+  out_dir,
+  paste0(species_code, "_version_evolution.svg")
+)
+
+pdf_file <- file.path(
+  out_dir,
+  paste0(species_code, "_version_evolution.pdf")
+)
+
+svg_txt <- DiagrammeRsvg::export_svg(graph)
+
+writeLines(
+  svg_txt,
+  svg_file
+)
+
+rsvg::rsvg_pdf(
+  svg_file,
+  pdf_file
+)
+
+if (knitr::is_html_output()) {
+
+  knitr::include_graphics(svg_file)
+
+} else if (knitr::is_latex_output()) {
+
+  knitr::include_graphics(pdf_file)
+}
+
+
+```
+
+**v0 to v1**
+
+- EGVs excluded:
+
+  - egv_150: (Edges_Roads_cell.tif) Edge pixels of Roads within the analysis cell (1 ha)
+  
+  - egv_423: (General_ForestsWithoutInventory_cell.tif) Fractional cover of Forests Without Inventory within the analysis cell (1 ha)
+  
+  - egv_424: (General_ForestsWithoutInventory_r500.tif) Fractional cover of Forests Without Inventory within the 0.5 km landscape
+  
+  - egv_425: (General_ForestsWithoutInventory_r1250.tif) Fractional cover of Forests Without Inventory within the 1.25 km landscape
+  
+  - egv_426: (General_ForestsWithoutInventory_r3000.tif) Fractional cover of Forests Without Inventory within the 3 km landscape
+  
+  - egv_427: (General_ForestsWithoutInventory_r10000.tif) Fractional cover of Forests Without Inventory within the 10 km landscape
+  
+  - egv_255: (FarmlandSubsidies_BiologicalSubsidies_cell.tif) Fractional cover of Farmland receiving Subsidies for Biological Agriculture within the analysis cell (1 ha)
+  
+  - egv_256: (FarmlandSubsidies_BiologicalSubsidies_r500.tif) Fractional cover of Farmland receiving Subsidies for Biological Agriculture within the 0.5 km landscape
+  
+  - egv_257: (FarmlandSubsidies_BiologicalSubsidies_r1250.tif) Fractional cover of Farmland receiving Subsidies for Biological Agriculture within the 1.25 km landscape
+  
+  - egv_258: (FarmlandSubsidies_BiologicalSubsidies_r3000.tif) Fractional cover of Farmland receiving Subsidies for Biological Agriculture within the 3 km landscape
+  
+  - egv_259: (FarmlandSubsidies_BiologicalSubsidies_r10000.tif) Fractional cover of Farmland receiving Subsidies for Biological Agriculture within the 10 km landscape
+
+
+**v1 to v2b**
+
+- EGVs excluded:
+
+  - egv_093: (Distance_Sea_cell.tif) Distance to Sea, average within the analysis cell (1 ha)
+
+
+  
+- LULC change since the year of observation until the year 2024 are not used in 
+observation filtering.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- END USER:version_evolution -->
+
+```{r, child='templates/species-results.Rmd', warning=FALSE, message=FALSE}
+```

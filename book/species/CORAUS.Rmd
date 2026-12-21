@@ -25,117 +25,19 @@ render_expert_scores(species_result)
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-**Šo sadaļu aizpildām manuāli no ekspertu aptaujām**
-
-
 The model was considered ecologically plausible overall. Although the main 
 predictors showed relatively large uncertainty, no clearly uninterpretable 
-response relationships were identified. The habitat-suitability map agreed very 
-well with expert knowledge: known and field-tested locations were classified 
+response relationships were identified. The habitat suitability map agreed very 
+well with expert knowledge: known and field tested locations were classified 
 appropriately, and no obviously implausible suitability patterns were evident. 
 Some small predicted hotspots occurred outside the currently known range, but 
 these were considered reasonable because the model included all known occurrences 
 while also identifying a plausible amount of potentially suitable habitat beyond 
 the presently documented distribution. The map was considered suitable for 
-species-conservation planning when used together with other ecological 
-information, while the explanatory value of the marginal response functions 
-was somewhat more limited.
+species conservation planning when used together with other ecological 
+information.
 
 Expert: Andris Čeirāns
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -159,9 +61,6 @@ render_prioritization_summary(species_result)
 
 
 
-
-
-**Šo sadaļu aizpildām manuāli, izmntojot sagatavotās shēmas. Jāvienojas par to noformējumu**
 
 
 
@@ -381,53 +280,6 @@ observation filtering.
 - variable permutation importance ensured at at least 1% if not affecting TSS
 
 - ensuring bottom limitation of the bias layer at 10% of the layers global average
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

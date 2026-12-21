@@ -1,0 +1,228 @@
+# *Anguis sp.* (ANGSPP) {- #angspp}
+
+```{r, include=FALSE, warning=FALSE, message=FALSE}
+species_code <- "ANGSPP"
+source("../R/species_helpers.R")
+
+species_result <- get_species_result(
+  species_code,
+  "../data/rezultatu_tabula.xlsx"
+)
+```
+
+
+
+```{r, echo=FALSE, results='asis', warning=FALSE, message=FALSE}
+render_model_description(species_result)
+render_expert_scores(species_result)
+```
+
+<!-- BEGIN USER:expert_evaluation -->
+
+
+The expert assessment indicated good ecological interpretability, with a greater proportion of linear predictor response relationships than in previous model versions and no apparent ecological inconsistencies. However, the response to elevation above sea level continued to exhibit high variability (SD). Spatial agreement was rated as good, with the map considered the best among the evaluated alternatives, although some questionable predictions remained, including the classification of reedbeds at Lake Babīte as marginally suitable habitat. Practical applicability was rated as high, indicating that the habitat suitability map is suitable for species conservation planning alongside other sources of information.
+
+Expert: Andris Čeirāns
+
+
+
+<!-- END USER:expert_evaluation -->
+
+```{r, echo=FALSE, results='asis', warning=FALSE, message=FALSE}
+render_statistical_summary(species_result)
+render_prioritization_summary(species_result)
+```
+
+
+
+### Model development history {-}
+
+<!-- BEGIN USER:version_evolution -->
+
+
+
+
+The following diagram describes version evolution during modelling. 
+Background colour codes:
+
+- **black**: branch in version evolution from the initial EGV selection up 
+until the best version;
+
+- **green**: the final version;
+
+- **grey**: other versions.
+
+All the modifications on the black-to-green branch are described below the 
+diagram.
+
+
+```{r, echo=FALSE, message=FALSE, warning=FALSE, out.width='100%'}
+suppressPackageStartupMessages(library(tidyverse))
+suppressPackageStartupMessages(library(DiagrammeR))
+suppressPackageStartupMessages(library(DiagrammeRsvg))
+suppressPackageStartupMessages(library(rsvg))
+
+
+coraus_shema="digraph flowchart {
+  rankdir = LR
+
+
+  # node type pamatainavas
+  node [fontname = Helvetica, shape = none,style=none,fontface=bold,fontsize=6,fontcolor=white];{
+    node [label='Pamatainavas']; level0;
+    node [label='Level 1']; level1;
+    node [label='Level 2']; level2;
+    node [label='Level 3']; level3;
+    node [label='Level 4']; level4;
+    node [label='Level 5']; level5;
+  }
+
+
+  # node type 0: grupas
+  node [fontname = Helvetica, shape = rectangle,style=rounded,fontface=bold,fontsize=30,fontcolor=black];{
+    node [label='ANGSPP']; sp2;
+  }
+
+  # node type: versijas
+  node [fontname = Helvetica, shape = rectangle,style=rounded,fontface=bold,fontsize=30,fontcolor=black];{
+    node [label='v0']; v0a;
+  node [label='v1']; v1a;
+  }
+  
+  # node type: jaunasversijas-i
+  node [fontname = Helvetica, shape = rectangle,style=\"rounded,filled\",fontface=bold,fontsize=30,fontcolor=black, fillcolor='#CECECE'];{
+  node [label='v2a']; v2a1;
+  node [label='v2b5']; v2b15;
+  node [label='v2a5']; v2a15;
+  node [label='v3b1']; v3b1;
+  }
+  
+  
+  # node type: previousbest
+  node [fontname = Helvetica, shape = rectangle,style=\"rounded,filled\",fontface=bold,fontsize=30,fontcolor=white, fillcolor='#407F40'];{
+  node [label='v2b']; v2b1;
+  }
+
+    # specify which nodes are of the same 'rank' so that they'll be drawn at the same level
+      {rank = same; level0 sp2}
+      {rank = same; level1 v0a}
+      {rank = same; level2 v1a}
+      {rank = same; level3 v2a1 v2b1}
+      {rank = same; level4 v2b15 v2a15}
+      {rank = same; level5 v3b1 }
+
+    edge[tailclip = true, headclip = true,color=white,arrowhead=none];
+      level0 -> level1
+      level1 -> level2
+      level2 -> level3
+      level3 -> level4
+      level4 -> level5
+      
+    edge[tailclip = true, headclip = true,color=black,arrowhead=none];
+      sp2 -> v0a
+      v0a -> v1a
+      v1a -> v2a1
+      v2a1 -> v2a15
+      v1a -> v2b1
+      v2b1 -> v2b15
+      v2b1 -> v3b1
+
+}"
+
+species_code="ANGSPP"
+graph <- DiagrammeR::grViz(coraus_shema)
+
+# Persistent output directory relative to book/
+out_dir <- file.path("figures", "version_evolution")
+
+if (!dir.exists(out_dir)) {
+  dir.create(
+    out_dir,
+    recursive = TRUE,
+    showWarnings = FALSE
+  )
+}
+
+svg_file <- file.path(
+  out_dir,
+  paste0(species_code, "_version_evolution.svg")
+)
+
+pdf_file <- file.path(
+  out_dir,
+  paste0(species_code, "_version_evolution.pdf")
+)
+
+# Always regenerate the species-specific files
+svg_txt <- DiagrammeRsvg::export_svg(graph)
+
+writeLines(
+  svg_txt,
+  svg_file
+)
+
+rsvg::rsvg_pdf(
+  svg_file,
+  pdf_file
+)
+
+# Include the appropriate version
+if (knitr::is_html_output()) {
+
+  knitr::include_graphics(svg_file)
+
+} else if (knitr::is_latex_output()) {
+
+  knitr::include_graphics(pdf_file)
+}
+```
+
+
+**v0 to v1**
+
+- EGVs excluded:
+
+  - egv_150: (Edges_Roads_cell.tif) Edge pixels of Roads within the analysis cell (1 ha)
+  
+  - egv_423: (General_ForestsWithoutInventory_cell.tif) Fractional cover of Forests Without Inventory within the analysis cell (1 ha)
+  
+  - egv_424: (General_ForestsWithoutInventory_r500.tif) Fractional cover of Forests Without Inventory within the 0.5 km landscape
+  
+  - egv_425: (General_ForestsWithoutInventory_r1250.tif) Fractional cover of Forests Without Inventory within the 1.25 km landscape
+  
+  - egv_426: (General_ForestsWithoutInventory_r3000.tif) Fractional cover of Forests Without Inventory within the 3 km landscape
+  
+  - egv_427: (General_ForestsWithoutInventory_r10000.tif) Fractional cover of Forests Without Inventory within the 10 km landscape
+  
+  - egv_255: (FarmlandSubsidies_BiologicalSubsidies_cell.tif) Fractional cover of Farmland receiving Subsidies for Biological Agriculture within the analysis cell (1 ha)
+  
+  - egv_256: (FarmlandSubsidies_BiologicalSubsidies_r500.tif) Fractional cover of Farmland receiving Subsidies for Biological Agriculture within the 0.5 km landscape
+  
+  - egv_257: (FarmlandSubsidies_BiologicalSubsidies_r1250.tif) Fractional cover of Farmland receiving Subsidies for Biological Agriculture within the 1.25 km landscape
+  
+  - egv_258: (FarmlandSubsidies_BiologicalSubsidies_r3000.tif) Fractional cover of Farmland receiving Subsidies for Biological Agriculture within the 3 km landscape
+  
+  - egv_259: (FarmlandSubsidies_BiologicalSubsidies_r10000.tif) Fractional cover of Farmland receiving Subsidies for Biological Agriculture within the 10 km landscape
+
+
+**v1 to v2b**
+
+- EGVs excluded:
+
+  - egv_093: (Distance_Sea_cell.tif) Distance to Sea, average within the analysis cell (1 ha)
+
+  
+- LULC change since the year of observation until the year 2024 are not used in 
+observation filtering.
+
+
+
+
+
+
+
+
+<!-- END USER:version_evolution -->
+
+```{r, child='templates/species-results.Rmd', warning=FALSE, message=FALSE}
+```
